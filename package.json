@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-emakurer",
+  "version": "0.1.0",
+  "description": "n8n community node for EMA Kurer ApS Customer API v1 (evening parcel delivery on Sjælland)",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "ema-kurer",
+    "shipping",
+    "parcel",
+    "courier",
+    "denmark",
+    "sjaelland"
+  ],
+  "license": "MIT",
+  "homepage": "https://emakurer.dk/integrationer/",
+  "author": {
+    "name": "EMA Kurer ApS",
+    "email": "kontakt@emakurer.dk",
+    "url": "https://emakurer.dk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emakurer/n8n-nodes-emakurer.git"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "clean": "rm -rf dist dist-test",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "rm -rf dist && tsc && cp src/nodes/EmaKurer/emakurer.svg dist/nodes/EmaKurer/emakurer.svg",
+    "build:test": "rm -rf dist-test && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test dist-test/test/*.test.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/EmaKurerApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/EmaKurer/EmaKurer.node.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.76.0",
+    "typescript": "^5.7.0"
+  }
+}
